@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
                 Button(enabled = target.isNotBlank() && !running, onClick = {
                     running = true; assessment = null
                     lifecycleScope.launch { assessment = HxEngine.assess(target.trim(), intent.trim(), authorized); running = false }
-                }, Modifier.fillMaxWidth()) { Text(if (running) "Checking…" else "Run safe assessment") }
+                }, modifier = Modifier.fillMaxWidth()) { Text(if (running) "Checking…" else "Run safe assessment") }
                 assessment?.let { result ->
                     Text("${result.kind} · ${result.posture}", style = MaterialTheme.typography.titleMedium)
                     if (result.findings.isEmpty()) Text("No bounded findings returned.")
